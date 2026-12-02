@@ -47,7 +47,7 @@ jobs:
       - name: Run tool tests
         run: |
           planemo test \
-            --galaxy_branch release_24.1 \
+            --galaxy_branch release_26.1 \
             --conda_auto_install \
             --conda_auto_init \
             --test_output test_output/tool_test_output.html \
