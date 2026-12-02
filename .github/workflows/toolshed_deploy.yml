@@ -46,6 +46,8 @@ jobs:
 
       - name: Run tool tests
         run: |
+          # planemo writes the reports but does not create their directory
+          mkdir -p test_output
           planemo test \
             --galaxy_branch release_26.1 \
             --conda_auto_install \
