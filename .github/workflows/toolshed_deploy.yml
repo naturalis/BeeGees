@@ -50,7 +50,17 @@ jobs:
             --galaxy_branch release_24.1 \
             --conda_auto_install \
             --conda_auto_init \
-            --test_data beegees/galaxy/test-data/ beegees/galaxy/beegees.xml 
+            --test_output test_output/tool_test_output.html \
+            --test_output_json test_output/tool_test_output.json \
+            --test_data beegees/galaxy/test-data/ beegees/galaxy/beegees.xml
+
+      # Per-test report incl. job stdout/stderr, which the step log does not show
+      - name: Upload tool test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tool-test-output
+          path: test_output/
 
   shed_upload:
     needs: test
