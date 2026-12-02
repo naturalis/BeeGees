@@ -18,7 +18,7 @@ jobs:
     steps:
       # A PAT is needed so the tag push triggers toolshed_deploy.yml;
       # pushes made with GITHUB_TOKEN do not start other workflows.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           token: ${{ secrets.GALAXY_AUTOUPDATE_TOKEN }}
 
