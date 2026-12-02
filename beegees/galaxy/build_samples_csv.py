@@ -25,7 +25,7 @@ import os
 import sys
 
 REQUIRED_COLS = {
-    'ID':      ['ID'],
+    'ID': ['ID'],
     'forward': ['forward'],
 }
 OPTIONAL_READ_COL = {
@@ -155,19 +155,19 @@ def resolve_references(args, sample_ids):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--samples-csv',       required=True)
-    parser.add_argument('--output',            required=True)
-    parser.add_argument('--collection-names',  nargs='*', default=[])
-    parser.add_argument('--collection-paths',  nargs='*', default=[])
-    parser.add_argument('--reads-dir',         default='reads')
+    parser.add_argument('--samples-csv', required=True)
+    parser.add_argument('--output', required=True)
+    parser.add_argument('--collection-names', nargs='*', default=[])
+    parser.add_argument('--collection-paths', nargs='*', default=[])
+    parser.add_argument('--reads-dir', default='reads')
     # gene-fetch taxid mode reads a taxid column from the resolved CSV
-    parser.add_argument('--require-taxid',     action='store_true')
+    parser.add_argument('--require-taxid', action='store_true')
     # Manual reference mode: references CSV + protein FASTA collection
-    parser.add_argument('--refs-csv',          default=None)
-    parser.add_argument('--refs-output',       default='sequence_references.csv')
-    parser.add_argument('--ref-names',         nargs='*', default=[])
-    parser.add_argument('--ref-paths',         nargs='*', default=[])
-    parser.add_argument('--refs-dir',          default='references')
+    parser.add_argument('--refs-csv', default=None)
+    parser.add_argument('--refs-output', default='sequence_references.csv')
+    parser.add_argument('--ref-names', nargs='*', default=[])
+    parser.add_argument('--ref-paths', nargs='*', default=[])
+    parser.add_argument('--refs-dir', default='references')
     args = parser.parse_args()
 
     # ── Stage 1: input file exists ──
