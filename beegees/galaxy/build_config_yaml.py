@@ -90,7 +90,7 @@ RULE_DEFAULTS = {
     'MitoGeneExtractor':          {'mem_mb': 32768, 'threads': 1,  'partition': 'himem'},
     'rename_and_combine_cons':    {'mem_mb': 8192,  'threads': 4},
     'gzip_merged_clean':          {'mem_mb': 8192,  'threads': 4},
-    'human_cox1_filter':          {'mem_mb': 16384, 'threads': 4},
+    'human_mitogenome_filter':    {'mem_mb': 8192,  'threads': 4},
     'at_content_filter':          {'mem_mb': 16384, 'threads': 4},
     'statistical_outlier_filter': {'mem_mb': 16384, 'threads': 4},
     'reference_filter':           {'mem_mb': 4096,  'threads': 1},
@@ -144,7 +144,6 @@ def parse_args():
 
     # fasta_cleaner
     p.add_argument('--fc-consensus-threshold', type=float, default=0.5)
-    p.add_argument('--fc-human-threshold',     type=float, default=0.95)
     p.add_argument('--fc-at-difference',       type=float, default=0.1)
     p.add_argument('--fc-at-mode',             default='absolute')
     p.add_argument('--fc-outlier-percentile',  type=float, default=90.0)
@@ -194,7 +193,8 @@ def build_config(args):
         },
         'fasta_cleaner': {
             'consensus_threshold':  args.fc_consensus_threshold,
-            'human_threshold':      args.fc_human_threshold,
+            # null = use the human mitogenome packaged with BeeGees
+            'human_reference':      None,
             'at_difference':        args.fc_at_difference,
             'at_mode':              args.fc_at_mode,
             'outlier_percentile':   args.fc_outlier_percentile,

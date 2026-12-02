@@ -72,7 +72,6 @@
             --br-C '$barcode_recovery.C'
             --br-t '$barcode_recovery.t'
             --fc-consensus-threshold '$fasta_cleaner.consensus_threshold'
-            --fc-human-threshold '$fasta_cleaner.human_threshold'
             --fc-at-difference '$fasta_cleaner.at_difference'
             --fc-at-mode '$fasta_cleaner.at_mode'
             --fc-outlier-percentile '$fasta_cleaner.outlier_percentile'
@@ -233,8 +232,6 @@
         <section name="fasta_cleaner" title="Sequence cleaning" expanded="false">
             <param name="consensus_threshold" type="float" value="0.5" min="0.0" max="1.0"
                    label="Consensus base agreement threshold"/>
-            <param name="human_threshold" type="float" value="0.95" min="0.0" max="1.0"
-                   label="Human COI similarity removal threshold"/>
             <param name="at_difference" type="float" value="0.1" min="0.0" max="1.0"
                    label="AT-content deviation threshold"/>
             <param name="at_mode" type="select" label="AT-content filter mode">
@@ -321,8 +318,6 @@
                 <option value="family" selected="true">Family (recommended)</option>
                 <option value="genus">Genus</option>
                 <option value="order">Order</option>
-                <option value="class">Class</option>
-                <option value="phylum">Phylum</option>
                 <option value="species">Species</option>
             </param>
             <param name="verbose" type="boolean" checked="true" label="Verbose logging"/>
@@ -446,7 +441,7 @@ It wraps the following pipeline steps:
 1. **fastp** — adapter trimming and QC (paired-end merge + concat, or single-end)
 2. **gene-fetch** (optional) — downloads per-sample reference sequences from NCBI
 3. **MitoGeneExtractor** — protein-guided barcode extraction across an r×s parameter sweep
-4. **fasta_cleaner** — removes human contamination, AT outliers, statistical outliers, and optional custom-reference contaminants
+4. **fasta_cleaner** — removes human contamination (by mapping reads to the human mitogenome), AT outliers, statistical outliers, and optional custom-reference contaminants
 5. **Structural validation** — HMM + reading-frame + stop-codon checks
 6. **Taxonomic validation** — BLASTn against a local database with hierarchical taxonomic matching
 7. **MultiQC** — aggregated QC report
